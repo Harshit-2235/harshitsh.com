@@ -1,0 +1,9 @@
+{
+ "name": "harshitsh-www",
+ "main": "worker.js",
+ "compatibility_date": "2026-12-01",
+ "workers_dev": false,
+ "preview_urls": false,
+ // makes the www address and its certificate; harshitsh.com's own record is not touched
+ "routes": [{ "pattern": "www.harshitsh.com", "custom_domain": true }]
+}

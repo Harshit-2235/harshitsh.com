@@ -1,0 +1,5 @@
+/* Copies the site's videos into the private R2 bucket. Skips the ones already copied (r2-done.json). Run: node r2-upload.js */
+const {execFile}=require('child_process'),fs=require('fs'),p=require('path'),D=p.join(__dirname,'r2-done.json'),done=fs.existsSync(D)?JSON.parse(fs.readFileSync(D)):{},{list}=require('./films.json');
+const J=Object.keys(list).filter(f=>done[f]!=list[f][1]);let bad=0;
+const put=f=>new Promise(ok=>execFile(process.execPath,[process.env.PUBLISH_WRANGLER||p.join(__dirname,'node_modules/wrangler/bin/wrangler.js'),'r2','object','put','harshitsh-videos'+f,'--file='+p.join(__dirname,'..','site',f),'--content-type=video/mp4','--remote'],{cwd:__dirname,env:{...process.env,WRANGLER_SEND_METRICS:'false',WRANGLER_HIDE_BANNER:'true'}},(e,o,x)=>ok(e?String(o+x).slice(-400):'')));
+Promise.all([0,1,2,3].map(async()=>{let f;while(f=J.pop()){let e=await put(f);if(e)e=await put(f);if(e){bad++;console.log('FAILED',f,e)}else{done[f]=list[f][1];fs.writeFileSync(D,JSON.stringify(done));console.log('SENT '+f)}}})).then(()=>{console.log(Object.keys(done).length+' of '+Object.keys(list).length+' in R2, failed '+bad);process.exit(bad?1:0)});

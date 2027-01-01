@@ -1,0 +1,7 @@
+/* Runs worker.js on this computer only, with a stand-in for Cloudflare's file store. Run: SITE_KEY=... node online/local.mjs */
+import http from 'http';import fs from 'fs';import p from 'path';import{Readable}from'stream';import{fileURLToPath}from'url';
+globalThis.FixedLengthStream=class extends TransformStream{constructor(){super()}};const w=(await import('./worker.js')).default,R=p.join(p.dirname(fileURLToPath(import.meta.url)),'site');
+const M={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webp:'image/webp',m4a:'audio/mp4'};
+const ASSETS={async fetch(x){let f=decodeURIComponent(new URL(x.url||x).pathname);if(f=='/')f='/index.html';f=p.join(R,f);if(!f.startsWith(R+p.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return new Response('Not found',{status:404});return new Response(Readable.toWeb(fs.createReadStream(f)),{headers:{'Content-Type':M[f.split('.').pop()]||'application/octet-stream','Content-Length':String(fs.statSync(f).size)}})}};
+const env={ASSETS,SITE_KEY:process.env.SITE_KEY,LOCKED:process.env.LOCKED||'yes'};
+http.createServer(async(q,r)=>{try{const a=await w.fetch(new Request('http://localhost'+q.url,{method:q.method,headers:q.headers}),env,{waitUntil:x=>x.catch(()=>{})});r.writeHead(a.status,Object.fromEntries(a.headers));if(!a.body)return r.end();const s=Readable.fromWeb(a.body);s.on('error',()=>r.destroy());r.on('close',()=>s.destroy());s.pipe(r)}catch(e){console.error(e);r.writeHead(500).end()}}).listen(+process.env.PORT||4176,'127.0.0.1');

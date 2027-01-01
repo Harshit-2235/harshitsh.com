@@ -1,0 +1,13 @@
+{
+ "name": "harshitsh",
+ "main": "worker.js",
+ "compatibility_date": "2026-12-01",
+ // Public on harshitsh.com only, no second address
+ "workers_dev": false,
+ "preview_urls": false,
+ "routes": [{ "pattern": "harshitsh.com", "custom_domain": true }],
+ "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/v/*.mp4"] },
+ "r2_buckets": [{ "bucket_name": "harshitsh-videos", "binding": "VIDEOS" }],
+ // To lock the site: "yes" here, run_worker_first true, and a SITE_KEY secret
+ "vars": { "LOCKED": "no" }
+}

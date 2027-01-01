@@ -1,0 +1,2 @@
+import AVFoundation
+for p in CommandLine.arguments[1...] { let t = AVURLAsset(url: URL(fileURLWithPath: p)).tracks(withMediaType: .video)[0], d = t.formatDescriptions[0] as! CMFormatDescription; let e = CMFormatDescriptionGetExtensions(d) as! [String: Any]; print(t.naturalSize, t.nominalFrameRate, t.estimatedDataRate / 1e6, t.timeRange.start.seconds, e["CVImageBufferColorPrimaries"] ?? "-", e["CVImageBufferTransferFunction"] ?? "-", e["CVImageBufferYCbCrMatrix"] ?? "-", e["FullRangeVideo"] ?? "-") }

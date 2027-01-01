@@ -1,0 +1,14 @@
+<!doctype html><style>body{margin:0;width:1920px;height:1080px;background:#d9d6d2;overflow:hidden;position:relative}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}
+#L{position:absolute;left:70px;top:150px;width:1248px;height:780px;overflow:hidden;border-radius:10px;outline:12px solid #161616}#L iframe{width:1280px;height:800px;transform:scale(.975)}
+#P{position:absolute;left:1408px;top:78px;width:427px;height:924px;overflow:hidden;border-radius:44px;outline:12px solid #161616}#P iframe{width:390px;height:844px;transform:scale(1.0949)}
+#d{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff9;border:1px solid #0003;opacity:0}</style>
+<div id="L"><iframe src="index.html?rec"></iframe></div><div id="P"><iframe src="index.html?rec"></iframe><div id="d"></div></div>
+<script>
+const F=808,PW=()=>fr[1].contentWindow,item=(w,id)=>w.eval('by')[id],TW='tallwiinder__',mid=e=>{const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},
+tl=w=>[...w.document.querySelectorAll('#grid .t')].filter(e=>e.w.id=='Concerts__Talwiinder2').sort((a,b)=>Math.abs(mid(a)[0]-w.innerWidth/2)-Math.abs(mid(b)[0]-w.innerWidth/2))[0],
+th=id=>()=>{const b=[...PW().document.querySelectorAll('#set button')].find(b=>b.w.id==id);return b?mid(b):[195,600]},sh=id=>[(a,w)=>a.show(item(w,id)),th(id)],
+A=[[1.4,a=>a.go(1)],[2.6,a=>a.go(2)],[3.9,a=>a.grid(true),[195,35]],[5,a=>a.flick(-700,-400)],[6.6,a=>a.filter('Brands'),[122,F]],[8.4,a=>a.filter('Events'),[188,F]],[10,a=>a.filter('Concerts'),[50,F]],[11.9,(a,w)=>a.open(tl(w)),()=>mid(tl(PW()))],[14.1,...sh(TW+'ATH09968')],[15.3,...sh(TW+'HAR00629')],[16.5,...sh(TW+'ATH09938')],[18.2,a=>a.close(),[350,F]]];
+let t=0;const fr=[...document.querySelectorAll('iframe')];
+function tick(dt){const p=t;t+=dt;for(const[k,f]of A)if(k>p&&k<=t)fr.forEach(w=>f(w.contentWindow.app,w.contentWindow));const h=A.find(a=>a[2]&&t>a[0]-.22&&t<a[0]+.3),d=document.querySelector('#d');if(h){const q=t-h[0],c=typeof h[2]=='function'?(h.c??=h[2]()):h[2];d.style.left=c[0]*1.0949+'px';d.style.top=c[1]*1.0949+'px';d.style.opacity=q<0?1+q/.22:1-q/.3;d.style.transform=`scale(${q<0?1.2:.9})`}else d.style.opacity=0}
+window.skip=(n,dt)=>{for(let i=0;i<n;i++){tick(dt);fr.forEach(f=>f.contentWindow.__sim(dt))}};window.frame=async dt=>{tick(dt);await Promise.all(fr.map(f=>f.contentWindow.__step(dt)))};window.evs=()=>fr[1].contentWindow.__ev;
+</script>

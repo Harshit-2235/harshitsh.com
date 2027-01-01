@@ -1,0 +1,7 @@
+{
+ "name": "harshitsh",
+ "compatibility_date": "2026-12-01",
+ "pages_build_output_dir": "../site",
+ "r2_buckets": [{ "bucket_name": "harshitsh-videos", "binding": "VIDEOS" }],
+ "vars": { "LOCKED": "no" }
+}

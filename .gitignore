@@ -1,0 +1,45 @@
+# Only what is listed here goes to git. Everything else stays on the Mac.
+/*
+!/.gitignore
+!/README.md
+!/.claude/
+/.claude/*
+!/.claude/launch.json
+!/Open work sheet.command
+!/manage.js
+!/manage/
+!/serve.js
+!/site/
+!/online/
+!/clip.sh
+!/vid.sh
+!/photo.sh
+!/enc.swift
+!/frames.swift
+!/squeeze.swift
+!/info.swift
+
+# Too big for git: films and full-size photos (the live ones are on Cloudflare)
+/site/v/
+/site/ph/
+
+# Only the pieces on the site are added, by online/to-github.js
+/site/s/
+/site/p/
+/site/a/
+
+# Made by the tools, or downloaded again
+/online/node_modules/
+/online/.wrangler/
+/online/site/
+/online/live/
+/online/live-before-*/
+/online/before-r2/
+/online/name-over.png
+/online/r2-done.json
+*.lock
+!package-lock.json
+.DS_Store
+.env*
+.dev.vars
+*.sb-*
